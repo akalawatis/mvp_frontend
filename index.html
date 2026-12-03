@@ -12,10 +12,141 @@
     <title>Habit Tracker</title>
   </head>
   <body>
-    <header>
-      <h1>Habit Tracker</h1>
-      <span id="server-status">Carregando...</span>
-    </header>
-    <main id="habit-tracker"></main>
+    <div class="app">
+      <aside class="sidebar">
+        <h1 class="brand">Habit Tracker</h1>
+        <section class="profile">
+          <p class="profile-name" id="profile-name">Nome do usuário</p>
+          <p class="profile-level">
+            Nível <span id="profile-level">1</span> ·
+            <span class="profile-title" id="profile-title"
+              >Título do usuário</span
+            >
+          </p>
+          <div class="progress">
+            <div
+              class="progress-bar"
+              id="profile-progress"
+              style="width: 45%"
+            ></div>
+          </div>
+          <p class="profile-xp" id="profile-xp">XP: 45/100</p>
+        </section>
+        <nav class="categories-nav">
+          <h2 class="categories-title">Categorias</h2>
+          <ul>
+            <li>
+              <button type="button" class="categories-btn" aria-current="true">
+                <span class="dot" style="--dot-color: var(--color-muted)"></span>Todas
+              </button>
+            </li>
+            <li>
+              <button type="button" class="categories-btn" data-id="category-1">
+                <span class="dot" style="--dot-color: #22c55e"></span>Saúde
+              </button>
+            </li>
+            <li>
+              <button type="button" class="categories-btn" data-id="category-2">
+                <span class="dot" style="--dot-color: #3b82f6"></span>Trabalho
+              </button>
+            </li>
+            <li>
+              <button type="button" class="categories-btn" data-id="category-3">
+                <span class="dot" style="--dot-color: #eab308"></span>Lazer
+              </button>
+            </li>
+          </ul>
+          <button type="button" class="add-category" id="new-category">
+            Adicionar categoria
+          </button>
+        </nav>
+      </aside>
+      <main class="panel">
+        <div class="topbar">
+          <p class="topbar-date" id="today">Terça, 2 de dezembro</p>
+          <span id="server-status">Conectando...</span>
+        </div>
+        <section class="metrics">
+          <div class="metric-card">
+            <span class="metric-label">Hábitos completados</span>
+            <strong class="metric-value" id="metric-today">2/5</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Maior sequência</span>
+            <strong class="metric-value" id="metric-streak">🔥 7</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">XP Total</span>
+            <strong class="metric-value" id="metric-points">300</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Check-ins nesta semana</span>
+            <strong class="metric-value" id="metric-week">2/5</strong>
+          </div>
+        </section>
+        <div class="toolbar">
+          <label class="toggle">
+            <input type="checkbox" id="show-deactivated" />
+            Mostrar hábitos desativados
+          </label>
+          <button type="button" class="add-habit" id="new-habit">
+            Adicionar hábito
+          </button>
+        </div>
+        <section class="habits">
+          <h2 class="habits-title">Meus Hábitos</h2>
+          <div class="grid" id="habits-grid">
+            <article class="habit-card" data-id="fake-1" data-done="false">
+              <header class="card-header">
+                <h3 class="card-title">Corrida 5km</h3>
+                <span class="badge" style="--badge-color: #22c55e">Saúde</span>
+              </header>
+              <p class="card-meta">
+                <span class="tag" data-difficulty="hard">Difícil</span>
+                <span>Diária</span>
+              </p>
+              <p class="card-stats">🔥 7 dias seguidos</p>
+              <div class="card-actions">
+                <button type="button" class="checkin-btn">
+                  Fazer check-in
+                </button>
+              </div>
+            </article>
+            <article class="habit-card" data-id="fake-2" data-done="false">
+              <header class="card-header">
+                <h3 class="card-title">Leitura: 20 págs</h3>
+                <span class="badge" style="--badge-color: #eab308">Lazer</span>
+              </header>
+              <p class="card-meta">
+                <span class="tag" data-difficulty="easy">Fácil</span>
+                <span>Semanal · meta 2</span>
+              </p>
+              <p class="card-stats">🔥 3 semanas · 1/2 nesta semana</p>
+              <div class="card-actions">
+                <button type="button" class="checkin-btn">
+                  Fazer check-in
+                </button>
+              </div>
+            </article>
+            <article class="habit-card" data-id="fake-3" data-done="true">
+              <header class="card-header">
+                <h3 class="card-title">Alongamento</h3>
+                <span class="badge" style="--badge-color: #22c55e">Saúde</span>
+              </header>
+              <p class="card-meta">
+                <span class="tag" data-difficulty="medium">Médio</span>
+                <span>Diária</span>
+              </p>
+              <p class="card-stats">✔ Feito hoje · 🔥 12 dias</p>
+              <div class="card-actions">
+                <button type="button" class="undo-btn">
+                  Desfazer check-in
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
   </body>
 </html>

@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/components.css" />
     <script src="js/config.js" defer></script>
     <script src="js/api.js" defer></script>
+    <script src="js/profile.js" defer></script>
     <script src="js/main.js" defer></script>
     <title>Habit Tracker</title>
   </head>
@@ -16,21 +17,47 @@
       <aside class="sidebar">
         <h1 class="brand">Habit Tracker</h1>
         <section class="profile">
-          <p class="profile-name" id="profile-name">Nome do usuário</p>
-          <p class="profile-level">
-            Nível <span id="profile-level">1</span> ·
-            <span class="profile-title" id="profile-title"
-              >Título do usuário</span
+          <header class="profile-header">
+            <p class="profile-name" id="profile-name">Carregando...</p>
+            <button
+              class="btn btn-ghost btn-icon"
+              id="profile-edit"
+              aria-label="Editar nome"
+              type="button"
             >
+              ✎
+            </button>
+          </header>
+          <form id="profile-form" hidden>
+            <input
+              id="profile-input"
+              name="name"
+              required
+              minlength="2"
+              maxlength="50"
+            />
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <button
+              type="button"
+              class="btn btn-ghost"
+              id="profile-edit-cancel"
+            >
+              Cancelar
+            </button>
+          </form>
+          <p class="form-error" id="profile-error" hidden></p>
+          <p class="profile-level">
+            Nível <span id="profile-level">---</span> ·
+            <span class="profile-title" id="profile-title">--------</span>
           </p>
           <div class="progress">
             <div
               class="progress-bar"
               id="profile-progress"
-              style="width: 45%"
+              style="width: 0%"
             ></div>
           </div>
-          <p class="profile-xp" id="profile-xp">XP: 45/100</p>
+          <p class="profile-xp" id="profile-xp">XP: ----</p>
         </section>
         <nav class="categories-nav">
           <h2 class="categories-title">Categorias</h2>
@@ -82,7 +109,7 @@
           </div>
           <div class="metric-card">
             <span class="metric-label">XP Total</span>
-            <strong class="metric-value" id="metric-points">300</strong>
+            <strong class="metric-value" id="metric-points">------</strong>
           </div>
           <div class="metric-card">
             <span class="metric-label">Check-ins nesta semana</span>

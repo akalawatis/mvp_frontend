@@ -12,7 +12,9 @@ async function checkServer() {
 }
 
 async function init() {
+  Profile.setupEdit();
   await checkServer();
+  await Profile.load();
   setInterval(checkServer, 5000);
 }
 

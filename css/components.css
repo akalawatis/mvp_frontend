@@ -1,0 +1,234 @@
+.btn {
+  border: none;
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    transform 0.15s,
+    opacity 0.15s;
+}
+
+.btn:hover {
+  filter: brightness(1.15);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 2px solid var(--color-surface-2);
+}
+
+.sidebar {
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-2);
+}
+
+.brand {
+  font-size: 1.6rem;
+  color: var(--color-primary);
+}
+
+.profile-name {
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.profile-level,
+.profile-xp {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 1s;
+}
+
+.categories-title {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+  margin: 0px 0px var(--space-2) 0px;
+}
+
+.categories-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  text-align: left;
+  cursor: pointer;
+}
+
+.categories-btn:hover {
+  background: var(--color-surface-2);
+}
+
+.categories-btn[aria-current="true"] {
+  background: var(--color-surface-2);
+  font-weight: 600;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--dot-color);
+}
+
+.topbar-date {
+  color: var(--color-muted);
+}
+
+#server-status::before {
+  content: "●";
+  margin-right: var(--space-2);
+}
+
+#server-status[data-state="online"] {
+  color: var(--color-success);
+}
+#server-status[data-state="offline"] {
+  color: var(--color-danger);
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-2);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+}
+
+.metric-label {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+.metric-value {
+  font-size: 1.2rem;
+}
+
+.habit-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-2);
+  transition:
+    transform 0.15s,
+    border-color 0.15s;
+}
+
+.habit-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+}
+
+.habit-card[data-done="true"] {
+  border-color: var(--color-success);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.card-title {
+  font-size: 1.05rem;
+}
+
+.card-meta {
+  display: flex;
+  gap: var(--space-2);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.card-stats {
+  color: var(--color-streak);
+  font-weight: 600;
+}
+
+.habit-card[data-done="true"] .card-stats {
+  color: var(--color-success);
+}
+
+.card-actions {
+  margin-top: auto;
+}
+
+.badge {
+  color: var(--badge-color);
+  background: color-mix(in srgb, var(--badge-color) 20%, transparent);
+  border-radius: 999px;
+  padding: 2px var(--space-2);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.tag {
+  font-weight: 600;
+}
+.tag[data-difficulty="easy"] {
+  color: var(--color-success);
+}
+.tag[data-difficulty="medium"] {
+  color: var(--color-streak);
+}
+.tag[data-difficulty="hard"] {
+  color: var(--color-danger);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-muted);
+  cursor: pointer;
+}
+.toggle input {
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}

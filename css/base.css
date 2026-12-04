@@ -5,6 +5,7 @@
   --color-text: #e7e9f0;
   --color-muted: #8a90a2;
   --color-primary: #8b5cf6;
+  --color-on-primary: #ffffff;
   --color-success: #22c55e;
   --color-streak: #f97316;
   --color-danger: #ef4444;
@@ -14,7 +15,7 @@
   --space-4: 20px;
   --space-5: 25px;
   --space-6: 30px;
-  --radius: 8px;
+  --radius: 12px;
   --shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 

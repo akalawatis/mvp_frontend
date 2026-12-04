@@ -13,9 +13,12 @@ async function checkServer() {
 
 async function init() {
   Profile.setupEdit();
+  Categories.setupSelect();
+  Categories.setupCreate();
   await checkServer();
   await Profile.load();
-  setInterval(checkServer, 5000);
+  await Categories.load();
+  setInterval(checkServer, 10000);
 }
 
 init();

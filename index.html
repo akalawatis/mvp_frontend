@@ -9,6 +9,7 @@
     <script src="js/config.js" defer></script>
     <script src="js/api.js" defer></script>
     <script src="js/profile.js" defer></script>
+    <script src="js/categories.js" defer></script>
     <script src="js/main.js" defer></script>
     <title>Habit Tracker</title>
   </head>
@@ -30,11 +31,13 @@
           </header>
           <form id="profile-form" hidden>
             <input
+              class="input"
               id="profile-input"
               name="name"
               required
               minlength="2"
               maxlength="50"
+              autocomplete="off"
             />
             <button type="submit" class="btn btn-primary">Salvar</button>
             <button
@@ -61,29 +64,7 @@
         </section>
         <nav class="categories-nav">
           <h2 class="categories-title">Categorias</h2>
-          <ul>
-            <li>
-              <button type="button" class="categories-btn" aria-current="true">
-                <span class="dot" style="--dot-color: var(--color-muted)"></span
-                >Todas
-              </button>
-            </li>
-            <li>
-              <button type="button" class="categories-btn" data-id="category-1">
-                <span class="dot" style="--dot-color: #22c55e"></span>Saúde
-              </button>
-            </li>
-            <li>
-              <button type="button" class="categories-btn" data-id="category-2">
-                <span class="dot" style="--dot-color: #3b82f6"></span>Trabalho
-              </button>
-            </li>
-            <li>
-              <button type="button" class="categories-btn" data-id="category-3">
-                <span class="dot" style="--dot-color: #eab308"></span>Lazer
-              </button>
-            </li>
-          </ul>
+          <ul id="categories-list"></ul>
           <button
             type="button"
             class="btn btn-ghost add-category"
@@ -184,5 +165,36 @@
         </section>
       </main>
     </div>
+    <dialog class="dialog" id="new-category-dialog" aria-labelledby="category-dialog-title">
+      <form class="dialog-form" id="category-dialog-form">
+        <h2 id="category-dialog-title">Nova categoria</h2>
+        <label class="field">
+          Nome
+          <input
+            class="input"
+            name="name"
+            required
+            maxlength="150"
+            autocomplete="off"
+          />
+        </label>
+        <label class="field">
+          Cor
+          <input
+            class="color-input"
+            type="color"
+            name="color"
+            value="#8b5cf6"
+          />
+        </label>
+        <p class="form-error" id="category-error" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" id="category-cancel">
+            Cancelar
+          </button>
+          <button type="submit" class="btn btn-primary">Criar</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>

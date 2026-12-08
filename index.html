@@ -10,6 +10,7 @@
     <script src="js/api.js" defer></script>
     <script src="js/profile.js" defer></script>
     <script src="js/categories.js" defer></script>
+    <script src="js/habits.js" defer></script>
     <script src="js/main.js" defer></script>
     <title>Habit Tracker</title>
   </head>
@@ -82,11 +83,11 @@
         <section class="metrics">
           <div class="metric-card">
             <span class="metric-label">Hábitos completados</span>
-            <strong class="metric-value" id="metric-today">2/5</strong>
+            <strong class="metric-value" id="metric-completed">--/--</strong>
           </div>
           <div class="metric-card">
             <span class="metric-label">Maior sequência</span>
-            <strong class="metric-value" id="metric-streak">🔥 7</strong>
+            <strong class="metric-value" id="metric-streak">🔥---</strong>
           </div>
           <div class="metric-card">
             <span class="metric-label">XP Total</span>
@@ -94,7 +95,7 @@
           </div>
           <div class="metric-card">
             <span class="metric-label">Check-ins nesta semana</span>
-            <strong class="metric-value" id="metric-week">2/5</strong>
+            <strong class="metric-value" id="metric-week">----</strong>
           </div>
         </section>
         <div class="toolbar">
@@ -113,7 +114,7 @@
         <section class="habits">
           <h2 class="habits-title">Meus Hábitos</h2>
           <div class="grid" id="habits-grid">
-            <article class="habit-card" data-id="fake-1" data-done="false">
+            <!-- <article class="habit-card" data-id="fake-1" data-done="false">
               <header class="card-header">
                 <h3 class="card-title">Corrida 5km</h3>
                 <span class="badge" style="--badge-color: #22c55e">Saúde</span>
@@ -160,12 +161,16 @@
                   Desfazer check-in
                 </button>
               </div>
-            </article>
+            </article> -->
           </div>
         </section>
       </main>
     </div>
-    <dialog class="dialog" id="new-category-dialog" aria-labelledby="category-dialog-title">
+    <dialog
+      class="dialog"
+      id="new-category-dialog"
+      aria-labelledby="category-dialog-title"
+    >
       <form class="dialog-form" id="category-dialog-form">
         <h2 id="category-dialog-title">Nova categoria</h2>
         <label class="field">

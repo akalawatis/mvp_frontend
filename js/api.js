@@ -105,12 +105,7 @@ class ApiFetch {
   }
 
   static getCheckins(habitId, filter = null) {
-    return this.request(
-      "GET",
-      `/habits/${habitId}/checkins`,
-      null,
-      filter,
-    );
+    return this.request("GET", `/habits/${habitId}/checkins`, null, filter);
   }
 
   static deleteCheckin(habitId, date) {

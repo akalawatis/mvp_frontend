@@ -15,9 +15,11 @@ async function init() {
   Profile.setupEdit();
   Categories.setupSelect();
   Categories.setupCreate();
+  Habits.setupFilters();
   await checkServer();
   await Profile.load();
   await Categories.load();
+  await Habits.load();
   setInterval(checkServer, 10000);
 }
 

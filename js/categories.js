@@ -47,6 +47,7 @@ class Categories {
         if (!categoryBtn) return;
         this.selectedId = categoryBtn.dataset.id ?? null;
         this.render();
+        Habits.load();
       });
   }
 

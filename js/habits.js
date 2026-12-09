@@ -61,6 +61,11 @@ class Habits {
     const btnElement = document.createElement("button");
     btnElement.type = "button";
 
+    const detailBtnElement = document.createElement("button");
+    detailBtnElement.type = "button";
+    detailBtnElement.className = "btn btn-ghost details-btn";
+    detailBtnElement.textContent = "Detalhes";
+
     if (habitStats.done_today) {
       btnElement.className = "btn btn-ghost undo-btn";
       btnElement.textContent = "Desfazer check-in";
@@ -71,20 +76,19 @@ class Habits {
       btnElement.textContent = "Fazer check-in";
       cardElement.dataset.done = "false";
     }
-
     cardHeaderElement.append(titleElement, badgeElement);
     metaElement.append(tagElement, frequencyElement);
-    cardBtnElement.append(btnElement);
     if (habit.active) {
-      cardElement.append(
-        cardHeaderElement,
-        metaElement,
-        statsElement,
-        cardBtnElement,
-      );
+      cardBtnElement.append(btnElement, detailBtnElement);
     } else {
-      cardElement.append(cardHeaderElement, metaElement, statsElement);
+      cardBtnElement.append(detailBtnElement);
     }
+    cardElement.append(
+      cardHeaderElement,
+      metaElement,
+      statsElement,
+      cardBtnElement,
+    );
 
     return cardElement;
   }

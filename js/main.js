@@ -17,6 +17,7 @@ async function init() {
   Categories.setupCreate();
   Habits.setupFilters();
   Habits.setupCreate();
+  Checkins.setupActions();
   await checkServer();
   await Profile.load();
   await Categories.load();

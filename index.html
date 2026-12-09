@@ -13,6 +13,7 @@
     <script src="js/categories.js" defer></script>
     <script src="js/habits.js" defer></script>
     <script src="js/checkins.js" defer></script>
+    <script src="js/drawer.js" defer></script>
     <script src="js/main.js" defer></script>
     <title>Habit Tracker</title>
   </head>
@@ -224,6 +225,45 @@
           <button type="submit" class="btn btn-primary">Criar</button>
         </div>
       </form>
+    </dialog>
+    <dialog class="drawer" id="habit-drawer" aria-labelledby="drawer-title">
+      <div class="drawer-body">
+        <header class="drawer-header">
+          <h2 id="drawer-title">Nome do hábito</h2>
+          <button
+            type="button"
+            class="btn btn-ghost btn-icon drawer-close"
+            id="drawer-close"
+            aria-label="Fechar"
+          >
+            ✕
+          </button>
+        </header>
+        <p class="card-meta">
+          <span class="badge" id="drawer-badge"></span>
+          <span class="tag" id="drawer-difficulty"></span>
+          <span id="drawer-frequency"></span>
+        </p>
+        <p class="drawer-description" id="drawer-description"></p>
+        <section class="drawer-stats">
+          <div class="metric-card">
+            <span class="metric-label">Sequência atual</span>
+            <strong class="metric-value" id="drawer-current-streak"></strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Melhor sequência</span>
+            <strong class="metric-value" id="drawer-best-streak"></strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Últimos 30 dias</span>
+            <strong class="metric-value" id="drawer-rate"></strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Nesta semana</span>
+            <strong class="metric-value" id="drawer-week"></strong>
+          </div>
+        </section>
+      </div>
     </dialog>
     <div
       class="toast-container"

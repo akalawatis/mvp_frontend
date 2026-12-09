@@ -113,56 +113,7 @@
         </div>
         <section class="habits">
           <h2 class="habits-title">Meus Hábitos</h2>
-          <div class="grid" id="habits-grid">
-            <!-- <article class="habit-card" data-id="fake-1" data-done="false">
-              <header class="card-header">
-                <h3 class="card-title">Corrida 5km</h3>
-                <span class="badge" style="--badge-color: #22c55e">Saúde</span>
-              </header>
-              <p class="card-meta">
-                <span class="tag" data-difficulty="hard">Difícil</span>
-                <span>Diária</span>
-              </p>
-              <p class="card-stats">🔥 7 dias seguidos</p>
-              <div class="card-actions">
-                <button type="button" class="btn btn-primary checkin-btn">
-                  Fazer check-in
-                </button>
-              </div>
-            </article>
-            <article class="habit-card" data-id="fake-2" data-done="false">
-              <header class="card-header">
-                <h3 class="card-title">Leitura: 20 págs</h3>
-                <span class="badge" style="--badge-color: #eab308">Lazer</span>
-              </header>
-              <p class="card-meta">
-                <span class="tag" data-difficulty="easy">Fácil</span>
-                <span>Semanal · meta 2</span>
-              </p>
-              <p class="card-stats">🔥 3 semanas · 1/2 nesta semana</p>
-              <div class="card-actions">
-                <button type="button" class="btn btn-primary checkin-btn">
-                  Fazer check-in
-                </button>
-              </div>
-            </article>
-            <article class="habit-card" data-id="fake-3" data-done="true">
-              <header class="card-header">
-                <h3 class="card-title">Alongamento</h3>
-                <span class="badge" style="--badge-color: #22c55e">Saúde</span>
-              </header>
-              <p class="card-meta">
-                <span class="tag" data-difficulty="medium">Médio</span>
-                <span>Diária</span>
-              </p>
-              <p class="card-stats">✔ Feito hoje · 🔥 12 dias</p>
-              <div class="card-actions">
-                <button type="button" class="btn btn-ghost undo-btn">
-                  Desfazer check-in
-                </button>
-              </div>
-            </article> -->
-          </div>
+          <div class="grid" id="habits-grid"></div>
         </section>
       </main>
     </div>
@@ -195,6 +146,77 @@
         <p class="form-error" id="category-error" hidden></p>
         <div class="dialog-actions">
           <button type="button" class="btn btn-ghost" id="category-cancel">
+            Cancelar
+          </button>
+          <button type="submit" class="btn btn-primary">Criar</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog
+      class="dialog"
+      id="new-habit-dialog"
+      aria-labelledby="habit-dialog-title"
+    >
+      <form class="dialog-form" id="habit-dialog-form">
+        <h2 id="habit-dialog-title">Adicionar novo hábito</h2>
+        <label class="field">
+          Nome
+          <input
+            class="input"
+            name="name"
+            required
+            maxlength="150"
+            autocomplete="off"
+          />
+        </label>
+        <label class="field">
+          Descrição
+          <textarea
+            class="input"
+            name="description"
+            maxlength="500"
+            autocomplete="off"
+          ></textarea>
+        </label>
+        <label class="field">
+          Categoria
+          <select
+            class="input"
+            id="habit-category"
+            name="category_id"
+            required
+          ></select>
+        </label>
+        <label class="field">
+          Dificuldade
+          <select class="input" id="habit-difficulty" name="difficulty">
+            <option value="easy">Fácil</option>
+            <option value="medium">Médio</option>
+            <option value="hard">Difícil</option>
+          </select>
+        </label>
+        <label class="field">
+          Frequência
+          <select class="input" name="frequency" id="habit-frequency">
+            <option value="daily">Diária</option>
+            <option value="weekly">Semanal</option>
+          </select>
+        </label>
+        <label class="field" id="habit-goal" hidden>
+          Meta semanal (dias)
+          <input
+            class="input"
+            type="number"
+            name="weekly_goal"
+            min="1"
+            max="7"
+            required
+            disabled
+          />
+        </label>
+        <p class="form-error" id="habit-error" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" id="habit-create-cancel">
             Cancelar
           </button>
           <button type="submit" class="btn btn-primary">Criar</button>

@@ -47,22 +47,24 @@ class Habits {
 
     const statsElement = document.createElement("p");
     statsElement.className = "card-stats";
+    const streak = habitStats.current_streak;
     if (habit.frequency === "daily") {
-      statsElement.textContent = `🔥 ${habitStats.current_streak} dias seguidos`;
+      const daysLabel = streak === 1 ? "dia seguido" : "dias seguidos";
+      statsElement.textContent = `🔥 ${streak} ${daysLabel}`;
     } else {
-      statsElement.textContent = `🔥 ${habitStats.current_streak} semanas · ${habitStats.checkins_this_week}/${habit.weekly_goal} nesta semana`;
+      const weeksLabel = streak === 1 ? "semana" : "semanas";
+      statsElement.textContent = `🔥 ${streak} ${weeksLabel} · ${habitStats.checkins_this_week}/${habit.weekly_goal} nesta semana`;
     }
 
     const cardBtnElement = document.createElement("div");
     cardBtnElement.className = "card-actions";
-    // montar botão somente quando estiver ativo, alterar depois;
     const btnElement = document.createElement("button");
     btnElement.type = "button";
 
     if (habitStats.done_today) {
       btnElement.className = "btn btn-ghost undo-btn";
       btnElement.textContent = "Desfazer check-in";
-      statsElement.textContent = `✔ Feito hoje · ` + statsElement.textContent;
+      statsElement.textContent = `✔ Feito hoje · ${statsElement.textContent}`;
       cardElement.dataset.done = "true";
     } else {
       btnElement.className = "btn btn-primary checkin-btn";

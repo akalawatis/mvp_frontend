@@ -124,15 +124,13 @@ class Habits {
     }
 
     if (this.list.length === 0) {
-      this.createMetrics();
-
       const emptyGridElement = document.createElement("p");
       emptyGridElement.className = "empty-state";
       emptyGridElement.textContent = Categories.selectedId
         ? "Nenhum hábito nesta categoria."
         : "Nenhum hábito cadastrado.";
-      this.createMetrics();
 
+      this.createMetrics();
       gridElement.replaceChildren(emptyGridElement);
       return;
     }

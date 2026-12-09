@@ -46,6 +46,10 @@ p {
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
+}
+textarea.input {
+  resize: vertical;
 }

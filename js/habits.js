@@ -176,4 +176,65 @@ class Habits {
         this.load();
       });
   }
+
+  static setupCreate() {
+    const dialogElement = document.getElementById("new-habit-dialog");
+    const formElement = document.getElementById("habit-dialog-form");
+    const errorElement = document.getElementById("habit-error");
+    const categorySelectElement = document.getElementById("habit-category");
+    const frequencySelectElement = document.getElementById("habit-frequency");
+    const habitGoalLabelElement = document.getElementById("habit-goal");
+    const habitGoalInputElement = habitGoalLabelElement.querySelector("input");
+    const syncGoalField = () => {
+      const isWeeklyHabit = frequencySelectElement.value === "weekly";
+      habitGoalLabelElement.hidden = !isWeeklyHabit;
+      habitGoalInputElement.disabled = !isWeeklyHabit;
+    };
+
+    document.getElementById("new-habit").addEventListener("click", () => {
+      formElement.reset();
+
+      const options = Categories.list.map((category) => {
+        const optionElement = document.createElement("option");
+        optionElement.value = category.id;
+        optionElement.textContent = category.name;
+        optionElement.selected = category.id === Categories.selectedId;
+        return optionElement;
+      });
+      categorySelectElement.replaceChildren(...options);
+      syncGoalField();
+      errorElement.hidden = true;
+      dialogElement.showModal();
+    });
+    formElement.addEventListener("change", () => {
+      syncGoalField();
+    });
+
+    document
+      .getElementById("habit-create-cancel")
+      .addEventListener("click", () => {
+        dialogElement.close();
+      });
+
+    formElement.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = new FormData(formElement);
+      const weeklyGoal = data.get("weekly_goal");
+      try {
+        await ApiFetch.createHabit({
+          name: data.get("name"),
+          description: data.get("description") || null,
+          category_id: data.get("category_id"),
+          difficulty: data.get("difficulty"),
+          frequency: data.get("frequency"),
+          weekly_goal: weeklyGoal ? Number(weeklyGoal) : null,
+        });
+        dialogElement.close();
+        await this.load();
+      } catch (error) {
+        errorElement.textContent = error.message;
+        errorElement.hidden = false;
+      }
+    });
+  }
 }

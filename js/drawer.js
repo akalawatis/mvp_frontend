@@ -1,6 +1,17 @@
 class Drawer {
   static habitId = null;
 
+  static async load() {
+    const [habit, stats, checkins] = await Promise.all([
+      ApiFetch.getHabitById(this.habitId),
+      ApiFetch.getHabitStats(this.habitId),
+      ApiFetch.getCheckins(this.habitId, {
+        start_date: Ui.toISODate(Ui.daysAgo(29)),
+        end_date: Ui.toISODate(Ui.daysAgo(0)),
+      }),
+    ]);
+    this.render(habit, stats, checkins);
+  }
   static setup() {
     const drawerElement = document.getElementById("habit-drawer");
     document
@@ -13,16 +24,34 @@ class Drawer {
     document.getElementById("drawer-close").addEventListener("click", () => {
       drawerElement.close();
     });
+    document
+      .getElementById("drawer-history")
+      .addEventListener("click", (event) => {
+        const btnElement = event.target.closest(".history-undo-btn");
+        if (!btnElement) return;
+        this.undoCheckin(btnElement);
+      });
+  }
+
+  static async undoCheckin(button) {
+    button.disabled = true;
+    try {
+      await ApiFetch.deleteCheckin(this.habitId, button.dataset.date);
+      Ui.toast("Check-in desfeito");
+      await this.load();
+      await Habits.load();
+      await Profile.load();
+    } catch (error) {
+      console.error("Erro ao desfazer checkin do habito", error);
+      Ui.toast(error.message, "error");
+      button.disabled = false;
+    }
   }
 
   static async openDrawer(habitId) {
     try {
-      const [habit, stats] = await Promise.all([
-        ApiFetch.getHabitById(habitId),
-        ApiFetch.getHabitStats(habitId),
-      ]);
       this.habitId = habitId;
-      this.render(habit, stats);
+      await this.load();
       document.getElementById("habit-drawer").showModal();
     } catch (error) {
       console.error("Erro ao abrir detalhes", error);
@@ -30,7 +59,62 @@ class Drawer {
     }
   }
 
-  static render(habit, stats) {
+  static renderHeatmap(checkins) {
+    const doneDates = new Set(checkins.map((checkin) => checkin.checkin_date));
+    const cells = [];
+    for (let i = 29; i >= 0; i--) {
+      const iso = Ui.toISODate(Ui.daysAgo(i));
+      const cellElement = document.createElement("span");
+      cellElement.className = "heatmap-cell";
+      cellElement.dataset.done = doneDates.has(iso);
+      cellElement.title = Ui.formatShortDate(iso);
+      cells.push(cellElement);
+    }
+    const mapElement = document.getElementById("drawer-heatmap");
+    mapElement.replaceChildren(...cells);
+    mapElement.setAttribute(
+      "aria-label",
+      `${doneDates.size} dias com check-in nos últimos 30 dias`,
+    );
+  }
+
+  static renderHistory(checkins) {
+    const listElement = document.getElementById("drawer-history");
+
+    if (checkins.length === 0) {
+      const emptyElement = document.createElement("li");
+      emptyElement.className = "history-empty";
+      emptyElement.textContent = "Nenhum check-in nos últimos 30 dias.";
+      listElement.replaceChildren(emptyElement);
+      return;
+    }
+
+    const items = checkins.map((checkin) => {
+      const itemElement = document.createElement("li");
+      itemElement.className = "history-item";
+
+      const dateElement = document.createElement("span");
+      dateElement.className = "history-date";
+      dateElement.textContent = Ui.formatShortDate(checkin.checkin_date);
+
+      const descriptionElement = document.createElement("span");
+      descriptionElement.className = "history-description";
+      descriptionElement.textContent = checkin.observation || "Sem observação";
+
+      const undoCheckinElement = document.createElement("button");
+      undoCheckinElement.type = "button";
+      undoCheckinElement.className = "btn btn-ghost history-undo-btn";
+      undoCheckinElement.dataset.date = checkin.checkin_date;
+      undoCheckinElement.textContent = "Desfazer";
+
+      itemElement.append(dateElement, descriptionElement, undoCheckinElement);
+      return itemElement;
+    });
+
+    listElement.replaceChildren(...items);
+  }
+
+  static render(habit, stats, checkins) {
     document.getElementById("drawer-title").textContent = habit.name;
     document.getElementById("drawer-badge").textContent = habit.category.name;
     document
@@ -75,5 +159,7 @@ class Drawer {
     }
     document.getElementById("drawer-rate").textContent =
       `${stats.completion_rate_30d}%`;
+    this.renderHeatmap(checkins);
+    this.renderHistory(checkins);
   }
 }

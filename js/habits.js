@@ -11,6 +11,8 @@ class Habits {
   };
   static loadFailed = false;
   static stats = {};
+  static editingId = null;
+
   static createCard(habit) {
     const habitStats = this.stats[habit.id];
     const cardElement = document.createElement("article");
@@ -180,38 +182,24 @@ class Habits {
         this.load();
       });
   }
-
+  static syncGoalField() {
+    const frequencySelectElement = document.getElementById("habit-frequency");
+    const habitGoalLabelElement = document.getElementById("habit-goal");
+    const habitGoalInputElement = habitGoalLabelElement.querySelector("input");
+    const isWeeklyHabit = frequencySelectElement.value === "weekly";
+    habitGoalLabelElement.hidden = !isWeeklyHabit;
+    habitGoalInputElement.disabled = !isWeeklyHabit;
+  }
   static setupCreate() {
     const dialogElement = document.getElementById("new-habit-dialog");
     const formElement = document.getElementById("habit-dialog-form");
     const errorElement = document.getElementById("habit-error");
-    const categorySelectElement = document.getElementById("habit-category");
-    const frequencySelectElement = document.getElementById("habit-frequency");
-    const habitGoalLabelElement = document.getElementById("habit-goal");
-    const habitGoalInputElement = habitGoalLabelElement.querySelector("input");
-    const syncGoalField = () => {
-      const isWeeklyHabit = frequencySelectElement.value === "weekly";
-      habitGoalLabelElement.hidden = !isWeeklyHabit;
-      habitGoalInputElement.disabled = !isWeeklyHabit;
-    };
 
     document.getElementById("new-habit").addEventListener("click", () => {
-      formElement.reset();
-
-      const options = Categories.list.map((category) => {
-        const optionElement = document.createElement("option");
-        optionElement.value = category.id;
-        optionElement.textContent = category.name;
-        optionElement.selected = category.id === Categories.selectedId;
-        return optionElement;
-      });
-      categorySelectElement.replaceChildren(...options);
-      syncGoalField();
-      errorElement.hidden = true;
-      dialogElement.showModal();
+      this.openHabitDialog();
     });
     formElement.addEventListener("change", () => {
-      syncGoalField();
+      this.syncGoalField();
     });
 
     document
@@ -224,21 +212,67 @@ class Habits {
       event.preventDefault();
       const data = new FormData(formElement);
       const weeklyGoal = data.get("weekly_goal");
+      const requestBody = {
+        name: data.get("name"),
+        description: data.get("description") || null,
+        category_id: data.get("category_id"),
+        difficulty: data.get("difficulty"),
+        frequency: data.get("frequency"),
+        weekly_goal: weeklyGoal ? Number(weeklyGoal) : null,
+      };
       try {
-        await ApiFetch.createHabit({
-          name: data.get("name"),
-          description: data.get("description") || null,
-          category_id: data.get("category_id"),
-          difficulty: data.get("difficulty"),
-          frequency: data.get("frequency"),
-          weekly_goal: weeklyGoal ? Number(weeklyGoal) : null,
-        });
+        if (this.editingId) {
+          await ApiFetch.updateHabit(this.editingId, requestBody);
+        } else {
+          await ApiFetch.createHabit(requestBody);
+        }
         dialogElement.close();
         await this.load();
+
+        if (this.editingId) {
+          Ui.toast("Hábito atualizado");
+          await Drawer.load();
+        }
       } catch (error) {
         errorElement.textContent = error.message;
         errorElement.hidden = false;
       }
     });
+  }
+
+  static openHabitDialog(habit = null) {
+    const dialogElement = document.getElementById("new-habit-dialog");
+    const formElement = document.getElementById("habit-dialog-form");
+    const errorElement = document.getElementById("habit-error");
+    const titleElement = document.getElementById("habit-dialog-title");
+    const btnElement = document.getElementById("habit-dialog-btn");
+    const categorySelectElement = document.getElementById("habit-category");
+    formElement.reset();
+    const selectedId = habit ? habit.category.id : Categories.selectedId;
+    this.editingId = habit ? habit.id : null;
+    const options = Categories.list.map((category) => {
+      const optionElement = document.createElement("option");
+      optionElement.value = category.id;
+      optionElement.textContent = category.name;
+      optionElement.selected = category.id === selectedId;
+      return optionElement;
+    });
+    categorySelectElement.replaceChildren(...options);
+    titleElement.textContent = this.editingId
+      ? "Editar hábito"
+      : "Adicionar novo hábito";
+    btnElement.textContent = this.editingId ? "Salvar" : "Criar";
+    if (habit) {
+      formElement.elements.namedItem("name").value = habit.name;
+      formElement.elements.namedItem("description").value =
+        habit.description ?? "";
+      formElement.elements.namedItem("difficulty").value = habit.difficulty;
+      formElement.elements.namedItem("frequency").value = habit.frequency;
+      formElement.elements.namedItem("weekly_goal").value =
+        habit.frequency === "weekly" ? habit.weekly_goal : "";
+    }
+    this.syncGoalField();
+    errorElement.hidden = true;
+    dialogElement.showModal();
   }
 }

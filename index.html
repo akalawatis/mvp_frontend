@@ -222,7 +222,9 @@
           <button type="button" class="btn btn-ghost" id="habit-create-cancel">
             Cancelar
           </button>
-          <button type="submit" class="btn btn-primary">Criar</button>
+          <button type="submit" class="btn btn-primary" id="habit-dialog-btn">
+            Criar
+          </button>
         </div>
       </form>
     </dialog>
@@ -230,14 +232,24 @@
       <div class="drawer-body">
         <header class="drawer-header">
           <h2 id="drawer-title">Nome do hábito</h2>
-          <button
-            type="button"
-            class="btn btn-ghost btn-icon drawer-close"
-            id="drawer-close"
-            aria-label="Fechar"
-          >
-            ✕
-          </button>
+          <div class="drawer-header-actions">
+            <button
+              type="button"
+              class="btn btn-ghost btn-icon"
+              id="drawer-edit"
+              aria-label="Editar hábito"
+            >
+              ✎
+            </button>
+            <button
+              type="button"
+              class="btn btn-ghost btn-icon drawer-close"
+              id="drawer-close"
+              aria-label="Fechar"
+            >
+              ✕
+            </button>
+          </div>
         </header>
         <p class="card-meta">
           <span class="badge" id="drawer-badge"></span>

@@ -1,6 +1,8 @@
 class Drawer {
   static habitId = null;
 
+  static habit = null;
+
   static async load() {
     const [habit, stats, checkins] = await Promise.all([
       ApiFetch.getHabitById(this.habitId),
@@ -10,6 +12,7 @@ class Drawer {
         end_date: Ui.toISODate(Ui.daysAgo(0)),
       }),
     ]);
+    this.habit = habit;
     this.render(habit, stats, checkins);
   }
   static setup() {
@@ -61,6 +64,9 @@ class Drawer {
       } finally {
         submitButton.disabled = false;
       }
+    });
+    document.getElementById("drawer-edit").addEventListener("click", () => {
+      Habits.openHabitDialog(this.habit);
     });
   }
 

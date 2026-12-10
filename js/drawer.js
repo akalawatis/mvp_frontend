@@ -13,6 +13,7 @@ class Drawer {
     this.render(habit, stats, checkins);
   }
   static setup() {
+    const checkinFormElement = document.getElementById("drawer-checkin-form");
     const drawerElement = document.getElementById("habit-drawer");
     document
       .getElementById("habits-grid")
@@ -31,6 +32,36 @@ class Drawer {
         if (!btnElement) return;
         this.undoCheckin(btnElement);
       });
+
+    checkinFormElement.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const errorElement = document.getElementById("drawer-checkin-error");
+      const submitButton = checkinFormElement.querySelector(
+        "button[type=submit]",
+      );
+      const data = new FormData(checkinFormElement);
+      const checkinDate = data.get("checkin_date");
+      const observation = data.get("observation");
+      submitButton.disabled = true;
+      try {
+        const result = await ApiFetch.createCheckin(this.habitId, {
+          checkin_date: checkinDate,
+          observation: observation || null,
+        });
+        Checkins.showXpToast(result);
+        checkinFormElement.reset();
+        errorElement.hidden = true;
+        await this.load();
+        await Habits.load();
+        await Profile.load();
+      } catch (error) {
+        console.error("Erro ao fazer checkin do habito", error);
+        errorElement.textContent = error.message;
+        errorElement.hidden = false;
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
   }
 
   static async undoCheckin(button) {
@@ -51,6 +82,8 @@ class Drawer {
   static async openDrawer(habitId) {
     try {
       this.habitId = habitId;
+      document.getElementById("drawer-checkin-form").reset();
+      document.getElementById("drawer-checkin-error").hidden = true;
       await this.load();
       document.getElementById("habit-drawer").showModal();
     } catch (error) {
@@ -161,5 +194,11 @@ class Drawer {
       `${stats.completion_rate_30d}%`;
     this.renderHeatmap(checkins);
     this.renderHistory(checkins);
+    const dateInput = document.getElementById("drawer-checkin-date");
+    dateInput.min = Ui.toISODate(Ui.daysAgo(3));
+    dateInput.max = Ui.todayISO();
+    dateInput.value = Ui.todayISO();
+
+    document.getElementById("drawer-checkin-section").hidden = !habit.active;
   }
 }

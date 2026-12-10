@@ -18,14 +18,7 @@ class Checkins {
     button.disabled = true;
     try {
       const result = await ApiFetch.createCheckin(habitId, {});
-      const lines = [
-        `+${result.xp_earned} XP`,
-        ...result.xp_gains.map((xpGain) => xpGain.description),
-      ];
-      if (result.level_up) {
-        Ui.toast(`🏆 Você agora é nível ${result.level}!`, "levelup");
-      }
-      Ui.toast(lines.join("\n"), "success");
+      this.showXpToast(result);
       await Habits.load();
       await Profile.load();
     } catch (error) {
@@ -34,6 +27,17 @@ class Checkins {
       button.disabled = false;
       await Habits.load();
     }
+  }
+
+  static showXpToast(data) {
+    const lines = [
+      `+${data.xp_earned} XP`,
+      ...data.xp_gains.map((xpGain) => xpGain.description),
+    ];
+    if (data.level_up) {
+      Ui.toast(`🏆 Você agora é nível ${data.level}!`, "levelup");
+    }
+    Ui.toast(lines.join("\n"), "success");
   }
 
   static async undoCheckinBtn(button) {

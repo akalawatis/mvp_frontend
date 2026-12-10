@@ -264,16 +264,39 @@
           </div>
         </section>
         <section>
-          <h3>
-            Últimos 30 dias
-          </h3>
+          <h3>Últimos 30 dias</h3>
           <div class="heatmap" id="drawer-heatmap" role="img"></div>
         </section>
-        <section>
-          <h3>
-            Histórico
-          </h3>
+        <section class="section-history">
+          <h3>Histórico</h3>
           <ul class="history-list" id="drawer-history"></ul>
+        </section>
+        <section id="drawer-checkin-section">
+          <h3>Registrar check-in</h3>
+          <form class="dialog-form" id="drawer-checkin-form">
+            <label class="field">
+              Observação (opcional)
+              <textarea
+                class="input"
+                name="observation"
+                maxlength="250"
+              ></textarea>
+            </label>
+            <div class="drawer-checkin-row">
+              <label class="field">
+                Data
+                <input
+                  class="input"
+                  type="date"
+                  name="checkin_date"
+                  id="drawer-checkin-date"
+                  required
+                />
+              </label>
+              <button type="submit" class="btn btn-primary">Registrar</button>
+            </div>
+            <p class="form-error" id="drawer-checkin-error" hidden></p>
+          </form>
         </section>
       </div>
     </dialog>

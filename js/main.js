@@ -12,12 +12,14 @@ async function checkServer() {
     status.dataset.state = "offline";
     console.error("Erro ao verificar o status do servidor:", error);
   }
+  document.body.toggleAttribute(
+    "data-offline",
+    status.dataset.state === "offline",
+  );
   if (previousState && previousState !== status.dataset.state) {
     if (status.dataset.state === "offline") {
-      document.body.dataset.offline = ""; // liga o esmaecimento
       Ui.toast("Servidor desconectado", "error");
     } else {
-      delete document.body.dataset.offline; // desliga
       Ui.toast("Servidor conectado", "success");
       await loadAll();
     }

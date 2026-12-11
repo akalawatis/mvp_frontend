@@ -5,6 +5,7 @@
   --color-text: #e7e9f0;
   --color-muted: #8a90a2;
   --color-primary: #8b5cf6;
+  --color-primary-strong: #7c3aed;
   --color-on-primary: #ffffff;
   --color-success: #22c55e;
   --color-streak: #f97316;
@@ -57,4 +58,13 @@ textarea.input {
 
 html {
   scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

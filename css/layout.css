@@ -79,5 +79,4 @@ body[data-offline] .habits,
 body[data-offline] .profile,
 body[data-offline] .categories-nav {
   opacity: 0.4;
-  pointer-events: none; /* ignora cliques: evitaria erros de "servidor offline" a cada botão */
 }

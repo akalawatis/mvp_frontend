@@ -12,10 +12,11 @@ async function checkServer() {
     status.dataset.state = "offline";
     console.error("Erro ao verificar o status do servidor:", error);
   }
-  document.body.toggleAttribute(
-    "data-offline",
-    status.dataset.state === "offline",
-  );
+  const offline = status.dataset.state === "offline";
+  document.body.toggleAttribute("data-offline", offline);
+  document
+    .querySelectorAll(".metrics, .toolbar, .habits, .profile, .categories-nav")
+    .forEach((element) => (element.inert = offline));
   if (previousState && previousState !== status.dataset.state) {
     if (status.dataset.state === "offline") {
       Ui.toast("Servidor desconectado", "error");

@@ -68,6 +68,50 @@ class Drawer {
     document.getElementById("drawer-edit").addEventListener("click", () => {
       Habits.openHabitDialog(this.habit);
     });
+    document
+      .getElementById("drawer-archive")
+      .addEventListener("click", (event) => {
+        this.toggleArchive(event.currentTarget);
+      });
+    document.getElementById("drawer-delete").addEventListener("click", () => {
+      this.deleteHabit();
+    });
+  }
+
+  static async toggleArchive(button) {
+    const wasActive = this.habit.active;
+    button.disabled = true;
+    try {
+      await ApiFetch.updateHabit(this.habitId, { active: !wasActive });
+      Ui.toast(wasActive ? "Hábito arquivado" : "Hábito reativado");
+      await this.load();
+      await Habits.load();
+    } catch (error) {
+      console.error("Erro ao arquivar/reativar hábito", error);
+      Ui.toast(error.message, "error");
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  static async deleteHabit() {
+    const confirmed = confirm(
+      `Excluir "${this.habit.name}"? O histórico e o XP ganho com este hábito serão apagados. ` +
+        "Para só tirar da lista, use Arquivar.",
+    );
+    if (!confirmed) return;
+    try {
+      await ApiFetch.deleteHabit(this.habitId);
+      document.getElementById("habit-drawer").close();
+      Ui.toast("Hábito excluído");
+      this.habitId = null;
+      this.habit = null;
+      await Habits.load();
+      await Profile.load();
+    } catch (error) {
+      console.error("Erro ao excluir hábito", error);
+      Ui.toast(error.message, "error");
+    }
   }
 
   static async undoCheckin(button) {
@@ -206,5 +250,11 @@ class Drawer {
     dateInput.value = Ui.todayISO();
 
     document.getElementById("drawer-checkin-section").hidden = !habit.active;
+
+    const archiveElement = document.getElementById("drawer-archive");
+    const archiveLabel = habit.active ? "Arquivar hábito" : "Reativar hábito";
+    archiveElement.textContent = habit.active ? "🗄" : "↺";
+    archiveElement.ariaLabel = archiveLabel;
+    archiveElement.title = archiveLabel;
   }
 }

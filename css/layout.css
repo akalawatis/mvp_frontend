@@ -19,6 +19,12 @@ body[data-loading] .app {
   padding: var(--space-5);
 }
 
+.categories-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
 .categories-nav ul {
   list-style: none;
   padding: 0;

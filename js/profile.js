@@ -6,7 +6,7 @@ class Profile {
     document.getElementById("profile-level").textContent = `${level}`;
     document.getElementById("profile-title").textContent = title;
     document.getElementById("metric-points").textContent = `${total_xp}`;
-
+    
     const totalXpLevelUp = xp_in_level + xp_to_next_level;
     const progressPercentage =
       totalXpLevelUp > 0 ? Math.round((xp_in_level / totalXpLevelUp) * 100) : 0;

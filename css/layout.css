@@ -2,8 +2,11 @@
   display: grid;
   grid-template-columns: 260px 1fr;
   min-height: 100vh;
+  transition: opacity 0.3s;
 }
-
+body[data-loading] .app {
+  opacity: 0;
+}
 .sidebar {
   position: sticky;
   top: 0;
@@ -55,4 +58,20 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+}
+
+.metrics,
+.toolbar,
+.habits,
+.profile,
+.categories-nav {
+  transition: opacity 0.3s;
+}
+body[data-offline] .metrics,
+body[data-offline] .toolbar,
+body[data-offline] .habits,
+body[data-offline] .profile,
+body[data-offline] .categories-nav {
+  opacity: 0.4;
+  pointer-events: none; /* ignora cliques: evitaria erros de "servidor offline" a cada botão */
 }

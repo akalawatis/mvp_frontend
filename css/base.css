@@ -17,6 +17,7 @@
   --space-6: 30px;
   --radius: 12px;
   --shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
 }
 
 *,
@@ -52,4 +53,8 @@ textarea {
 }
 textarea.input {
   resize: vertical;
+}
+
+html {
+  scrollbar-gutter: stable;
 }

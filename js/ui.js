@@ -33,4 +33,14 @@ class Ui {
       today.getDate() - days,
     );
   }
+
+  static formatLongDate(date) {
+    const text = date.toLocaleDateString("pt-BR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    });
+
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  }
 }

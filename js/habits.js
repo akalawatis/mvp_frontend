@@ -67,15 +67,18 @@ class Habits {
     detailBtnElement.type = "button";
     detailBtnElement.className = "btn btn-ghost details-btn";
     detailBtnElement.textContent = "Detalhes";
+    detailBtnElement.ariaLabel = `Detalhes de ${habit.name}`;
 
     if (habitStats.done_today) {
       btnElement.className = "btn btn-ghost undo-btn";
       btnElement.textContent = "Desfazer check-in";
+      btnElement.ariaLabel = `Desfazer check-in de ${habit.name}`;
       statsElement.textContent = `✔ Feito hoje · ${statsElement.textContent}`;
       cardElement.dataset.done = "true";
     } else {
       btnElement.className = "btn btn-primary checkin-btn";
       btnElement.textContent = "Fazer check-in";
+      btnElement.ariaLabel = `Fazer check-in em ${habit.name}`;
       cardElement.dataset.done = "false";
     }
     cardHeaderElement.append(titleElement, badgeElement);

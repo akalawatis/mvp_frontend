@@ -189,6 +189,7 @@ class Drawer {
       undoCheckinElement.className = "btn btn-ghost history-undo-btn";
       undoCheckinElement.dataset.date = checkin.checkin_date;
       undoCheckinElement.textContent = "Desfazer";
+      undoCheckinElement.ariaLabel = `Desfazer check-in de ${Ui.formatShortDate(checkin.checkin_date)}`;
 
       itemElement.append(dateElement, descriptionElement, undoCheckinElement);
       return itemElement;
